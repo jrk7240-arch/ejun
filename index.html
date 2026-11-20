@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d110a">
+<title>의준이의 영어 훈련소</title>
+<style>body{margin:0;background:#0d110a;color:#e9e4cf;font-family:sans-serif;text-align:center;padding:90px 18px}small{color:#bdb79c;letter-spacing:2px}h1{font-size:24px;letter-spacing:2px;margin:10px 0 24px}p{color:#bdb79c}a{color:#ffbf3a}</style>
+</head>
+<body>
+<small>ENGLISH TRAINING CENTER</small>
+<h1>의준이의 영어 훈련소</h1>
+<p id="m">장비 준비 중…</p>
+<script>
+(function(){
+  var api="https://script.google.com/macros/s/AKfycbyIPZVy8igfbQE1-tQeP9H7yIB-M3e-tzWT9LowrTeMCPN50bu9CEuO_8ee_rwEgSX5gQ/exec",n=0;
+  function put(t){document.open();document.write(t);document.close()}
+  function load(){
+    fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:"getApp",a:[]})})
+    .then(function(r){return r.json()})
+    .then(function(j){if(!j||!j.r)throw 0;try{localStorage.setItem("ejun-app",j.r)}catch(e){}put(j.r)})
+    .catch(function(){
+      if(++n<4){setTimeout(load,1500);return}
+      var c=null;try{c=localStorage.getItem("ejun-app")}catch(e){}
+      if(c)put(c);else document.getElementById("m").innerHTML='연결이 안 돼요. <a href="">다시 시도</a>';
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
